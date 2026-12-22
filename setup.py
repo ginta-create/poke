@@ -20,7 +20,7 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            'pokemon_publisher = pokeapi_ros.pokemon_publisher:main',
+            'poke = poke.poke:main',
         ],
     },
 )
