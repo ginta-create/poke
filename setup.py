@@ -1,6 +1,6 @@
 from setuptools import find_packages, setup
 
-package_name = 'pokeapi_ros'
+package_name = 'poke'
 
 setup(
     name=package_name,
