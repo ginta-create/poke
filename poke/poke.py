@@ -33,7 +33,6 @@ def parse_pokemon_data(data):
 
 
 class PokemonPublisher(Node):
-    """PokéAPIからポケモン情報を取得してパブリッシュするノード."""
 
     def __init__(self):
         super().__init__('pokemon_publisher')
