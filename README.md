@@ -7,6 +7,19 @@
 
 同一ポケモンへの重複アクセスを減らすため, 取得したデータはノード内のメモリにキャッシュされます。
 
+## 使用準備
+ライブラリをインストールしたあと、ワークスペースにリポジトリを配置してビルドします。
+
+```bash
+$ sudo apt-get update
+$ sudo apt-get install -y python3-requests
+$ cd ~/ros2_ws/src
+$ git clone [https://github.com/](https://github.com/)<あなたのGitHub ID>/poke.git
+$ cd ~/ros2_ws
+$ colcon build --packages-select poke
+$ source install/setup.bash
+```
+
 ## 動作環境
 - Ubuntu 24.04
 - Python3
