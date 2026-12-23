@@ -73,7 +73,10 @@ data: 'ID: 25 | Name: pikachu | Type: electric | Height: 0.4m | Weight: 6.0kg | 
 | `pokemon` | `string` | `'pikachu'` | 取得対象のポケモン名（英語）または図鑑番号 |
 | `publish_interval` | `double` | `10.0` | トピックを配信する間隔（秒） |
 
-## 動作環境
+## 必要なソフトウェア
+- Python3.14
+
+## テスト環境
 - Ubuntu 24.04 LTS
 - Python3
 - python3-requests
