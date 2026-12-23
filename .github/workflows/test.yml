@@ -1,0 +1,35 @@
+name: ROS 2 CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup ROS 2
+        uses: ros-tooling/setup-ros@v0.7
+        with:
+          required-ros-distributions: jazzy
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-requests python3-pytest python3-colcon-common-extensions
+
+      - name: Build and Test
+        run: |
+          mkdir -p ~/ros2_ws/src
+          cp -r . ~/ros2_ws/src/pokeapi_ros
+          cd ~/ros2_ws
+          source /opt/ros/jazzy/setup.bash
+          colcon build --packages-select pokeapi_ros
+          source install/setup.bash
+          colcon test --packages-select pokeapi_ros --pytest-args -v
+          colcon test-result --verbose
