@@ -49,7 +49,7 @@ $ source ~/ros2_ws/install/setup.bash
 $ ros2 topic echo /pokemon_info
 ```
 
-出力例です。
+- 出力例
 
 ```text
 data: 'ID: 25 | Name: pikachu | Type: electric | Height: 0.4m | Weight: 6.0kg | HP: 35, ATK: 55, DEF: 40, SPD: 90'
@@ -60,11 +60,11 @@ data: 'ID: 25 | Name: pikachu | Type: electric | Height: 0.4m | Weight: 6.0kg | 
 
 ### ノード
 
-* `poke` (`pokemon_publisher`): PokéAPIからポケモン情報を取得し, 整形してトピックにパブリッシュします。
+- `poke` (`pokemon_publisher`): PokéAPIからポケモン情報を取得し, 整形してトピックにパブリッシュします。
 
 ### パブリッシュするトピック
 
-* `/pokemon_info` (`std_msgs/msg/String`): 取得・整形したポケモン情報
+- `/pokemon_info` (`std_msgs/msg/String`): 取得・整形したポケモン情報
 
 ### パラメータ
 
@@ -74,6 +74,10 @@ data: 'ID: 25 | Name: pikachu | Type: electric | Height: 0.4m | Weight: 6.0kg | 
 | `publish_interval` | `double` | `10.0` | トピックを配信する間隔（秒） |
 
 ## 動作環境
-- Ubuntu 24.04
+- Ubuntu 24.04 LTS
 - Python3
 - python3-requests
+
+## ライセンス
+- このソフトウェアパッケージは、3条項BSDライセンスの下、再頒布および使用が許可されます。
+- © 2026 Ginta Uchiyama
