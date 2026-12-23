@@ -22,19 +22,19 @@ $ source install/setup.bash
 ## 使用方法
 ### 1. ノードの起動
 
-デフォルトでは `pikachu` の情報を10秒ごとに配信します。
+- デフォルトでは `pikachu` の情報を10秒ごとに配信します。
 
 ```bash
 $ ros2 run poke poke
 ```
 
-別のポケモンや配信間隔を指定する場合は, パラメータを渡して起動します。
+- 別のポケモンや配信間隔を指定する場合は, パラメータを渡して起動します。
 
 ```bash
 $ ros2 run poke poke --ros-args -p pokemon:=charizard
 ```
 
-図鑑番号と配信間隔（秒）を指定する例です。
+- 図鑑番号と配信間隔を指定する例
 
 ```bash
 $ ros2 run poke poke --ros-args -p pokemon:=1 -p publish_interval:=5.0
@@ -42,7 +42,7 @@ $ ros2 run poke poke --ros-args -p pokemon:=1 -p publish_interval:=5.0
 
 ### 2. トピックの確認
 
-別のターミナルを開き, 設定を読み込んでからトピックの内容を確認します。
+- 別のターミナルを開き, 設定を読み込んでからトピックの内容を確認します。
 
 ```bash
 $ source ~/ros2_ws/install/setup.bash
@@ -81,3 +81,4 @@ data: 'ID: 25 | Name: pikachu | Type: electric | Height: 0.4m | Weight: 6.0kg | 
 ## ライセンス
 - このソフトウェアパッケージは、3条項BSDライセンスの下、再頒布および使用が許可されます。
 - © 2026 Ginta Uchiyama
+- ポケモンおよび関連するデータ・名称はそれぞれの権利者に帰属します。
