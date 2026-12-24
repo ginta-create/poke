@@ -60,18 +60,18 @@ data: 'ID: 25 | Name: pikachu | Type: electric | Height: 0.4m | Weight: 6.0kg | 
 
 ### ノード
 
-- `poke` (`pokemon_publisher`): PokéAPIからポケモン情報を取得し, 整形してトピックにパブリッシュします。
+- poke (pokemon_publisher): PokéAPIからポケモン情報を取得し, 整形してトピックにパブリッシュします。
 
 ### パブリッシュするトピック
 
-- `/pokemon_info` (`std_msgs/msg/String`): 取得・整形したポケモン情報
+- /pokemon_info (std_msgs/msg/String`): 取得・整形したポケモン情報
 
 ### パラメータ
 
 | パラメータ名 | 型 | デフォルト値 | 説明 |
 | :--- | :--- | :--- | :--- |
-| `pokemon` | `string` | `'pikachu'` | 取得対象のポケモン名（英語）または図鑑番号 |
-| `publish_interval` | `double` | `10.0` | トピックを配信する間隔（秒） |
+| pokemon | string | 'pikachu' | 取得対象のポケモン名（英語）または図鑑番号 |
+| publish_interval | double | 10.0 | トピックを配信する間隔（秒） |
 
 ## 必要なソフトウェア
 - Python3.14
