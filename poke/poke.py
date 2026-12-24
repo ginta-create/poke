@@ -9,13 +9,14 @@ from std_msgs.msg import String
 
 BASE_URL = 'https://pokeapi.co/api/v2/pokemon/'
 
+
 def parse_pokemon_data(data):
     name = data.get('name', 'unknown')
     pokemon_id = data.get('id', -1)
 
     height_m = data.get('height', 0) / 10.0
     weight_kg = data.get('weight', 0) / 10.0
-    
+
     types = [t['type']['name'] for t in data.get('types', [])]
     stats = {s['stat']['name']: s['base_stat'] for s in data.get('stats', [])}
 
@@ -41,6 +42,10 @@ class PokemonPublisher(Node):
 
         self.pokemon_name = self.get_parameter('pokemon').get_parameter_value().string_value
         self.interval = self.get_parameter('publish_interval').get_parameter_value().double_value
+
+        if self.interval <= 0.0:
+            self.get_logger().warning('publish_interval must be > 0. Using default 10.0.')
+            self.interval = 10.0
 
         self.publisher_ = self.create_publisher(String, 'pokemon_info', 10)
         self.cache = {}
@@ -68,7 +73,7 @@ class PokemonPublisher(Node):
             msg.data = parse_pokemon_data(data)
             self.publisher_.publish(msg)
             self.get_logger().info(f'Published: {msg.data}')
-        except requests.RequestException as e:
+        except (requests.RequestException, ValueError) as e:
             self.get_logger().error(f'PokéAPI取得エラー: {e}')
 
 
