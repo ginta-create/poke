@@ -58,3 +58,28 @@ def test_parse_pokemon_data_missing_fields():
     assert 'ID: -1' in result
     assert 'Name: unknown' in result
     assert 'HP: ?, ATK: ?, DEF: ?, SPD: ?' in result
+
+def test_node_publishes_pokemon_info():
+    node_proc = subprocess.Popen(
+        ['ros2', 'run', 'poke', 'poke'],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    try:
+        result = subprocess.run(
+            ['ros2', 'topic', 'echo', '--once', '/pokemon_info'],
+            capture_output=True,
+            text=True,
+            timeout=15,
+            check=True,
+        )
+        assert 'ID: 25' in result.stdout
+        assert 'Name: pikachu' in result.stdout
+    finally:
+        node_proc.terminate()
+        try:
+            node_proc.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            node_proc.kill()
+            node_proc.wait()
