@@ -4,7 +4,7 @@
   <name>poke</name>
   <version>0.0.0</version>
   <description>Publish Pokemon data from PokéAPI to a ROS 2 topic.</description>
-  <maintainer email="gintauchi@gmail.com">ginta</maintainer>
+  <maintainer email="gintauchi@gmail.com">Ginta Uchiyama</maintainer>
   <license>BSD-3-Clause</license>
 
   <exec_depend>rclpy</exec_depend>
