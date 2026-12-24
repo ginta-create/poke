@@ -22,7 +22,7 @@ $ source install/setup.bash
 ## 使用方法
 ### 1. ノードの起動
 
-- デフォルトでは `pikachu` の情報を10秒ごとに配信します。
+- デフォルトではpikachuの情報を10秒ごとに配信します。
 
 ```bash
 $ ros2 run poke poke
