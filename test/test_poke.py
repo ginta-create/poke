@@ -5,7 +5,7 @@ from poke.poke import parse_pokemon_data
 
 
 def test_parse_pokemon_data_basic():
-    """通常のポケモンデータが正しく整形されることを確認する."""
+
     dummy_data = {
         'id': 25,
         'name': 'pikachu',
@@ -29,7 +29,7 @@ def test_parse_pokemon_data_basic():
 
 
 def test_parse_pokemon_data_multiple_types():
-    """タイプが2つあるポケモンデータが正しく整形されることを確認する."""
+
     dummy_data = {
         'id': 6,
         'name': 'charizard',
@@ -53,7 +53,7 @@ def test_parse_pokemon_data_multiple_types():
 
 
 def test_parse_pokemon_data_missing_fields():
-    """一部の項目が欠けているデータでもエラーにならず処理できることを確認する."""
+ 
     result = parse_pokemon_data({})
     assert 'ID: -1' in result
     assert 'Name: unknown' in result
